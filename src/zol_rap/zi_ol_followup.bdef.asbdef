@@ -1,0 +1,59 @@
+managed implementation in class zbp_i_ol_followup unique;
+strict ( 2 );
+
+define behavior for ZI_OL_FOLLOWUP alias Followup
+persistent table zol_followup
+lock master
+authorization master ( none )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  validation checkOrder on save { create; field OrderId; }
+  validation checkIssueType on save { create; field IssueType; }
+
+  determination setInitialStatus on modify { create; }
+
+  field ( numbering : managed, readonly ) FollowupUuid; // automatic UUID generation
+
+  action startProcessing result [1] $self; // one results with its own type
+  action resolveIssue result [1] $self;
+  action cancelIssue result [1] $self;
+
+
+  field ( readonly )
+    Status,
+    CreatedBy,
+    CreatedAt,
+    LastChangedBy,
+    LastChangedAt,
+    LocalLastChangedAt;
+
+  field ( mandatory )
+    OrderId,
+    IssueType,
+    Priority,
+    Description;
+
+
+  mapping for zol_followup // conjoins the CDS elements with their respective database fields.
+  {
+    FollowupUUID       = followup_uuid;
+    OrderId            = order_id;
+    IssueType          = issue_type;
+    Priority           = priority;
+    Status             = status;
+    Description        = description;
+    DueDate            = due_date;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+
+  }
+
+
+}
