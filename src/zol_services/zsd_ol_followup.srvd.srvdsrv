@@ -1,0 +1,4 @@
+@EndUserText.label: 'Olist Follow-up Management Service'
+define service ZSD_OL_FOLLOWUP {
+  expose ZC_OL_FOLLOWUP as Followups;
+}

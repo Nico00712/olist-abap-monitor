@@ -1,9 +1,12 @@
 managed implementation in class zbp_i_ol_followup unique;
 strict ( 2 );
+with draft;
 
 define behavior for ZI_OL_FOLLOWUP alias Followup
 persistent table zol_followup
+draft table zol_followup_d
 lock master
+total etag LastChangedAt
 authorization master ( none )
 etag master LocalLastChangedAt
 {
@@ -22,6 +25,16 @@ etag master LocalLastChangedAt
   action resolveIssue result [1] $self;
   action cancelIssue result [1] $self;
 
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+
+  draft determine action Prepare
+  {
+    validation checkOrder;
+    validation checkIssueType;
+  }
 
   field ( readonly )
     Status,

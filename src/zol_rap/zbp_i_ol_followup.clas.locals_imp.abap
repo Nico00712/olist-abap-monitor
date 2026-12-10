@@ -100,7 +100,7 @@ CLASS lhc_followup IMPLEMENTATION.
             WITH VALUE #(
                 FOR key IN keys (
                     %tky = key-%tky
-                    Status = 'Open'
+                    Status = 'OPEN'
                 )
             )
         REPORTED DATA(messages).
