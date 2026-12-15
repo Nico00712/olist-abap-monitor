@@ -9,6 +9,16 @@ association [1..1] to ZI_OL_ORDER as _ORDER on $projection.OrderId = _ORDER.Orde
     issue_type as IssueType,
     priority as Priority,
     status as Status,
+    
+    cast(
+        case status
+            when 'CANCELLED' then 1
+            when 'IN_PROCESS' then 2
+            when 'RESOLVED' then 3
+            else 0
+            end as abap.int4
+         ) as StatusCriticality,
+    
     description as Description,
     due_date as DueDate,
     

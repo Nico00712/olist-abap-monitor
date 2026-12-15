@@ -16,6 +16,8 @@ Class lhc_followup DEFINITION
 
         METHODS cancelIssue FOR MODIFY IMPORTING keys FOR ACTION Followup~cancelIssue RESULT result.
 
+        METHODS get_instance_features FOR INSTANCE FEATURES IMPORTING keys REQUEST requested_features FOR Followup RESULT result.
+
 ENDCLASS.
 
 CLASS lhc_followup IMPLEMENTATION.
@@ -333,6 +335,45 @@ CLASS lhc_followup IMPLEMENTATION.
       ENDLOOP.
 
     ENDMETHOD.
+
+
+    METHOD get_instance_features.
+
+    " Read current follow-up status
+    READ ENTITIES OF zi_ol_followup IN LOCAL MODE
+    ENTITY Followup
+    FIELDS ( Status )
+    WITH CORRESPONDING #( keys )
+    RESULT DATA(followups)
+    FAILED failed.
+
+    " Determine available actions
+    result = VALUE #(
+    FOR followup IN followups
+    (
+      %tky = followup-%tky
+
+      %action-startProcessing = COND #(
+        WHEN followup-Status = 'OPEN'
+        THEN if_abap_behv=>fc-o-enabled
+        ELSE if_abap_behv=>fc-o-disabled
+      )
+
+      %action-resolveIssue = COND #(
+        WHEN followup-Status = 'IN_PROCESS'
+        THEN if_abap_behv=>fc-o-enabled
+        ELSE if_abap_behv=>fc-o-disabled
+      )
+
+      %action-cancelIssue = COND #(
+        WHEN followup-Status = 'IN_PROCESS'
+        THEN if_abap_behv=>fc-o-enabled
+        ELSE if_abap_behv=>fc-o-disabled
+      )
+    )
+  ).
+
+ENDMETHOD.
 
 
 ENDCLASS.

@@ -1,0 +1,194 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Order',
+  typeNamePlural: 'Orders',
+  title: {
+    type: #STANDARD,
+    value: 'OrderId'
+  },
+  description: {
+    value: 'OrderStatus'
+  }
+}
+
+annotate entity ZC_OL_ORDER with
+{
+      @UI.facet: [
+        {
+          id: 'General',
+          purpose: #STANDARD,
+          type: #FIELDGROUP_REFERENCE,
+          targetQualifier: 'General',
+          label: 'General Information',
+          position: 10
+        },
+        {
+          id: 'Customer',
+          purpose: #STANDARD,
+          type: #FIELDGROUP_REFERENCE,
+          targetQualifier: 'Customer',
+          label: 'Customer Information',
+          position: 20
+        },
+        {
+          id: 'Delivery',
+          purpose: #STANDARD,
+          type: #FIELDGROUP_REFERENCE,
+          targetQualifier: 'Delivery',
+          label: 'Delivery Information',
+          position: 30
+        },
+        {
+          id: 'Payment',
+          purpose: #STANDARD,
+          type: #FIELDGROUP_REFERENCE,
+          targetQualifier: 'Payment',
+          label: 'Payment Information',
+          position: 40
+        },
+        {
+          id: 'Reviews',
+          purpose: #STANDARD,
+          type: #FIELDGROUP_REFERENCE,
+          targetQualifier: 'Reviews',
+          label: 'Review Information',
+          position: 50
+        },
+        { 
+          id: 'OrderItems',
+          purpose: #STANDARD,
+          type: #LINEITEM_REFERENCE,
+          targetElement: '_OrderItems',
+          label: 'Order Items',
+          position: 60
+        }
+      ]
+    
+      // General Information
+    
+      @UI.lineItem: [{ position: 10, label: 'Order ID' }]
+      @UI.selectionField: [{ position: 10 }]
+      @UI.fieldGroup: [{ qualifier: 'General', position: 10, label: 'Order ID' }]
+      OrderId;
+    
+      @UI.lineItem: [{ position: 20, label: 'Order Status' }]
+      @UI.selectionField: [{ position: 20 }]
+      @UI.fieldGroup: [{ qualifier: 'General', position: 20, label: 'Order Status' }]
+      OrderStatus;
+    
+      @UI.lineItem: [{ position: 30, label: 'Purchase Date' }]
+      @UI.selectionField: [{ position: 30 }]
+      @UI.fieldGroup: [{ qualifier: 'General', position: 30, label: 'Purchase Date' }]
+      PurchaseDate;
+    
+      @UI.fieldGroup: [{ qualifier: 'General', position: 40, label: 'Item Count' }]
+      ItemCount;
+    
+      // Customer Information
+    
+      @UI.fieldGroup: [{ qualifier: 'Customer', position: 10, label: 'Customer ID' }]
+      CustomerId;
+    
+      @UI.lineItem: [{ position: 40, label: 'Customer City' }]
+      @UI.fieldGroup: [{ qualifier: 'Customer', position: 20, label: 'Customer City' }]
+      CustomerCity;
+    
+      @UI.selectionField: [{ position: 40 }]
+      @UI.fieldGroup: [{ qualifier: 'Customer', position: 30, label: 'Customer State' }]
+      CustomerState;
+    
+      // Delivery Information
+    
+      @UI.selectionField: [{ position: 50 }]
+      @UI.lineItem: [{
+        position: 50,
+        label: 'Delivery Status',
+        criticality: 'DeliveryCriticality'
+      }]
+      @UI.fieldGroup: [{
+        qualifier: 'Delivery',
+        position: 10,
+        label: 'Delivery Status',
+        criticality: 'DeliveryCriticality'
+      }]
+      DeliveryStatus;
+    
+      @UI.lineItem: [{ position: 60, label: 'Delay (Days)' }]
+      @UI.fieldGroup: [{ qualifier: 'Delivery', position: 20, label: 'Delay (Days)' }]
+      DeliveryDelayDays;
+    
+      @UI.fieldGroup: [{ qualifier: 'Delivery', position: 30, label: 'Delivered Date' }]
+      DeliveredDate;
+    
+      @UI.fieldGroup: [{ qualifier: 'Delivery', position: 40, label: 'Estimated Date' }]
+      EstimatedDate;
+    
+      @UI.hidden: true
+      DeliveryCriticality;
+    
+      // Payment Information
+    
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 10, label: 'Product Value' }]
+      TotalPrice;
+    
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 20, label: 'Freight' }]
+      TotalFreight;
+    
+      @UI.lineItem: [{ position: 70, label: 'Total Order Amount' }]
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 30, label: 'Total Order Amount' }]
+      TotalOrderAmount;
+    
+      @UI.lineItem: [{ position: 80, label: 'Paid Amount' }]
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 40, label: 'Paid Amount' }]
+      TotalPaidAmount;
+    
+      @UI.lineItem: [{ position: 90, label: 'Payment Difference' }]
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 50, label: 'Payment Difference' }]
+      PaymentDifference;
+    
+      @UI.selectionField: [{ position: 60 }]
+      @UI.lineItem: [{
+        position: 100,
+        label: 'Payment Status',
+        criticality: 'PaymentCriticality'
+      }]
+      @UI.fieldGroup: [{
+        qualifier: 'Payment',
+        position: 60,
+        label: 'Payment Status',
+        criticality: 'PaymentCriticality'
+      }]
+      PaymentStatus;
+    
+      @UI.fieldGroup: [{ qualifier: 'Payment', position: 70, label: 'Payment Count' }]
+      PaymentCount;
+    
+      @UI.hidden: true
+      PaymentCriticality;
+    
+      @UI.hidden: true
+      Currency;
+    
+      // Review Information
+    
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 10, label: 'Review Count' }]
+      ReviewCount;
+    
+      @UI.lineItem: [{ position: 110, label: 'Average Score' }]
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 20, label: 'Average Score' }]
+      AverageScore;
+    
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 30, label: 'Valid Reviews' }]
+      ValidReviewCount;
+    
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 40, label: 'Positive Reviews' }]
+      PositiveReviewCount;
+    
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 50, label: 'Neutral Reviews' }]
+      NeutralReviewCount;
+
+      @UI.fieldGroup: [{ qualifier: 'Reviews', position: 60, label: 'Negative Reviews' }]
+      NegativeReviewCount;
+
+}

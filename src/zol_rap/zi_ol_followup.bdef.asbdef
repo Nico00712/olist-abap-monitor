@@ -21,9 +21,9 @@ etag master LocalLastChangedAt
 
   field ( numbering : managed, readonly ) FollowupUuid; // automatic UUID generation
 
-  action startProcessing result [1] $self; // one results with its own type
-  action resolveIssue result [1] $self;
-  action cancelIssue result [1] $self;
+  action ( features: instance ) startProcessing result [1] $self; // one results with its own type
+  action ( features: instance ) resolveIssue result [1] $self;
+  action ( features: instance ) cancelIssue result [1] $self;
 
   draft action Edit;
   draft action Activate optimized;
@@ -38,6 +38,7 @@ etag master LocalLastChangedAt
 
   field ( readonly )
     Status,
+    StatusCriticality,
     CreatedBy,
     CreatedAt,
     LastChangedBy,

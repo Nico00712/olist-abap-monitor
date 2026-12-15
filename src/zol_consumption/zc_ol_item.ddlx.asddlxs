@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Order Item',
+  typeNamePlural: 'Order Items',
+  title: {
+    type: #STANDARD,
+    value: 'ProductId'
+  },
+  description: {
+    value: 'CategoryNameEn'
+  }
+}
+
+annotate entity ZC_OL_ITEM with
+{
+
+    @UI.lineItem: [{ position: 10, label: 'Item No.' }]
+    ItemNo;
+
+    @UI.lineItem: [{ position: 20, label: 'Product ID' }]
+    ProductId;
+
+    @UI.lineItem: [{ position: 30, label: 'Product Category' }]
+    CategoryNameEn;
+
+    @UI.lineItem: [{ position: 40, label: 'Seller ID' }]
+    SellerId;
+
+    @UI.lineItem: [{ position: 50, label: 'Seller City' }]
+    SellerCity;
+
+    @UI.lineItem: [{ position: 60, label: 'Seller State' }]
+    SellerState;
+
+    @UI.lineItem: [{ position: 70, label: 'Product Price' }]
+    Price;
+
+    @UI.lineItem: [{ position: 80, label: 'Freight' }]
+    Freight;
+
+    @UI.lineItem: [{ position: 90, label: 'Total Amount' }]
+    TotalAmount;
+
+    @UI.hidden: true
+    Currency;
+
+}

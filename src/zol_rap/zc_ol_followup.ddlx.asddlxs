@@ -1,0 +1,187 @@
+
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { 
+    typeName: 'Follow-up',
+    typeNamePlural: 'Follow-ups',
+    title: { 
+        type: #STANDARD,
+        value: 'OrderId'
+    },
+    description: { 
+        value: 'IssueType'    
+    }
+}
+
+annotate entity ZC_OL_FOLLOWUP with
+{ 
+    
+    @UI.facet: [
+         {
+              id: 'GeneralInformation',
+              purpose: #STANDARD,
+              type: #IDENTIFICATION_REFERENCE,
+              label: 'General Information',
+              position: 10
+         },
+         {
+              id: 'Administration',
+              purpose: #STANDARD,
+              type: #FIELDGROUP_REFERENCE,
+              targetQualifier: 'Administration',
+              label: 'Administrative Information',
+            position: 20
+         }
+     ]
+
+    
+    @UI.hidden: true
+    FollowupUuid;
+    
+    @UI.selectionField: [{ position: 10 }]    
+    @UI.lineItem: [ { 
+        position : 10,
+        label: 'Order ID'    
+    } ] 
+    @UI.identification: [{ 
+        position: 10, 
+        label: 'Order ID' }]
+    OrderId;
+ 
+    @UI.selectionField: [{ position: 20 }]    
+    @UI.lineItem: [ { 
+        position : 20,
+        label: 'Issue Type'    
+    } ] 
+    @UI.identification: [{ 
+        position: 20, 
+        label: 'Issue Type' }]
+    IssueType;    
+
+    @UI.selectionField: [{ position: 30 }]
+    @UI.lineItem: [ { 
+        position : 30,
+        label: 'Priority'    
+    } ] 
+    @UI.identification: [{ 
+        position: 30, 
+        label: 'Priority' }]
+    Priority;   
+
+    @UI.selectionField: [{ position: 40 }]
+    @UI.lineItem: [ { 
+        position : 40,
+        label: 'Status',
+        criticality: 'StatusCriticality'   
+    },
+    {   
+        position: 90,
+        type: #FOR_ACTION,
+        dataAction: 'startProcessing',
+        label: 'Start Processing'
+    },
+    { 
+        position: 100,
+        type: #FOR_ACTION,
+        dataAction: 'resolveIssue',
+        label: 'Resolve Issue'
+    },
+    { 
+        position: 110,
+        type: #FOR_ACTION,
+        dataAction: 'cancelIssue',
+        label: 'Cancel Issue'        
+    }
+    ] 
+    @UI.identification: 
+    [
+        { 
+            position: 40, 
+            label: 'Status', 
+            criticality: 'StatusCriticality'
+        },
+            { 
+            position: 90,
+            type: #FOR_ACTION, 
+            dataAction: 'startProcessing', 
+            label: 'Start Processing'
+        },        
+        { 
+            position: 100,
+            type: #FOR_ACTION, 
+            dataAction: 'resolveIssue', 
+            label: 'Resolve Issue'
+        },
+        { 
+            position: 110,
+            type: #FOR_ACTION, 
+            dataAction: 'cancelIssue', 
+            label: 'Cancel Issue'
+        }            
+    ]    
+    Status;   
+
+      @UI.hidden: true
+      StatusCriticality;
+
+    @UI.selectionField: [{ position: 50 }]
+    @UI.lineItem: [ { 
+        position : 50,
+        label: 'Description'    
+    } ] 
+    @UI.identification: [{ 
+        position: 50, 
+        label: 'Description' }]    
+    Description;   
+    
+    @UI.selectionField: [{ position: 60 }]
+    @UI.lineItem: [ { 
+        position : 60,
+        label: 'Due Date'    
+    } ] 
+    @UI.identification: [{ 
+        position: 60, 
+        label: 'DueDate' }] 
+    DueDate;   
+
+    @UI.selectionField: [{ position: 70 }]
+    @UI.lineItem: [ { 
+        position : 70,
+        label: 'Created By'    
+    } ] 
+    @UI.fieldGroup: [{ 
+        qualifier: 'Administration',
+        position: 10,
+        label: 'Created By'
+     }]   
+    CreatedBy; 
+
+    @UI.selectionField: [{ position: 80 }]
+    @UI.lineItem: [ { 
+        position : 80,
+        label: 'Created At'    
+    } ] 
+    @UI.fieldGroup: [{ 
+        qualifier: 'Administration',
+        position: 20,
+        label: 'Created At'
+     }]      
+    CreatedAt;
+    
+  @UI.fieldGroup: [{
+    qualifier: 'Administration',
+    position: 30,
+    label: 'Last Changed By'
+  }]
+  LastChangedBy;
+
+  @UI.fieldGroup: [{
+    qualifier: 'Administration',
+    position: 40,
+    label: 'Last Changed On'
+  }]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

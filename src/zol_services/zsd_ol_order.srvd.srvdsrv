@@ -1,0 +1,5 @@
+@EndUserText.label: 'Olist Order Monitoring Service'
+define service ZSD_OL_ORDER {
+  expose ZC_OL_ORDER as Orders;
+  expose ZC_OL_ITEM  as OrderItems;
+}
