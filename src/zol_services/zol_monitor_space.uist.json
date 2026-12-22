@@ -1,0 +1,17 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Olist Fulfillment Monitor Space",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "title": "Olist Fulfillment Monitor",
+    "sortPriority": 100.0
+  },
+  "pages": [
+    {
+      "name": "ZOL_MONITOR_PAGE"
+    }
+  ]
+}

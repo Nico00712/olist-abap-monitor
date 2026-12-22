@@ -1,0 +1,53 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Olist Fulfillment Monitor Page",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "title": "Olist Fulfillment Monitor"
+  },
+  "sections": [
+    {
+      "id": "OPERATIONS",
+      "title": "Operations",
+      "visualizations": [
+        {
+          "id": "ORDER_MONITORING",
+          "ladiAssignment": {
+            "ladiId": "ZOL_ORDER_UI_UI5R",
+            "tileId": "ZOL_ORDER_UI_UI5R_AL"
+          }
+        },
+        {
+          "id": "FOLLOWUP_MANAGEMENT",
+          "ladiAssignment": {
+            "ladiId": "ZOL_FOLLOWUP_UI_UI5R",
+            "tileId": "ZOL_FOLLOWUP_UI_UI5R_AL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ANALYTICS",
+      "title": "Analytics",
+      "visualizations": [
+        {
+          "id": "SELLER_PERFORMANCE",
+          "ladiAssignment": {
+            "ladiId": "ZOL_SELLER_UI_UI5R",
+            "tileId": "ZOL_SELLER_UI_UI5R_AL"
+          }
+        },
+        {
+          "id": "REVIEW_ANALYTICS",
+          "ladiAssignment": {
+            "ladiId": "ZOL_REVIEW_UI_UI5R",
+            "tileId": "ZOL_REVIEW_UI_UI5R_AL"
+          }
+        }
+      ]
+    }
+  ]
+}
