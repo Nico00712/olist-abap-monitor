@@ -62,7 +62,16 @@ annotate entity ZC_OL_ORDER with
           targetElement: '_OrderItems',
           label: 'Order Items',
           position: 60
+        },
+        { 
+          id: 'Followups',
+          purpose: #STANDARD,
+          type: #LINEITEM_REFERENCE,
+          targetElement: '_Followups',
+          label: 'Related Follow-ups',
+          position: 70
         }
+        
       ]
     
       // General Information

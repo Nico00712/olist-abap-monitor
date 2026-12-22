@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Olist Order Monitoring Application",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Olist Order Monitor"
+  },
+  "ui5AppDetails": {
+    "appId": "zolist.order.monitor"
+  },
+  "navigation": {
+    "targetMappingId": "ZOL_ORDER_UI_UI5R_TM",
+    "semanticObject": "ZOlistOrder",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZOL_ORDER_UI_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Olist Order Monitor"
+      }
+    }
+  ]
+}

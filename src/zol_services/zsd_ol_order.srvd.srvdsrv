@@ -1,5 +1,8 @@
 @EndUserText.label: 'Olist Order Monitoring Service'
 define service ZSD_OL_ORDER {
-  expose ZC_OL_ORDER as Orders;
-  expose ZC_OL_ITEM  as OrderItems;
+  expose ZC_OL_ORDER          as Orders;
+  expose ZC_OL_ITEM           as OrderItems;
+  expose ZC_OL_ORDER_FOLLOWUP as RelatedFollowups;
+  expose ZC_OL_SELLER_KPI     as Sellers;
+  expose ZC_OL_REVIEW_KPI     as ReviewAnalytics;
 }

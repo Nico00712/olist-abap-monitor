@@ -1,0 +1,4 @@
+@EndUserText.label: 'Olist Seller Performance Service'
+define service ZSD_OL_SELLER {
+  expose ZC_OL_SELLER_KPI as Sellers;
+}

@@ -2,10 +2,14 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Olist Seller KPI View'
 @Metadata.ignorePropagatedAnnotations: true
+@Metadata.allowExtensions: true
+@Search.searchable: true
 define view entity ZC_OL_SELLER_KPI as select from ZC_OL_ITEM
 {
+    @Search.defaultSearchElement: true
     key SellerId,
     key Currency,
+    @Search.defaultSearchElement: true
     SellerCity,
     SellerState,
     

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Olist Review Analytics Application",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Review Analytics"
+  },
+  "ui5AppDetails": {
+    "appId": "zolist.review.monitor"
+  },
+  "navigation": {
+    "targetMappingId": "ZOL_REVIEW_UI_UI5R_TM",
+    "semanticObject": "ZOlistReview",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZOL_REVIEW_UI_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Review Analytics"
+      }
+    }
+  ]
+}

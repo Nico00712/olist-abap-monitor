@@ -2,6 +2,7 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: 'Olist Review KPI View'
 @Metadata.ignorePropagatedAnnotations: true
+@Metadata.allowExtensions: true
 define view entity ZC_OL_REVIEW_KPI as select from ZI_OL_REVIEW
 {
     key cast( 'GLOBAL' as abap.char( 6 ) ) as KpiId,

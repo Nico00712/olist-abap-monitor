@@ -1,0 +1,4 @@
+@EndUserText.label: 'Olist Review Analytics Service'
+define service ZSD_OL_REVIEW {
+  expose ZC_OL_REVIEW_KPI as ReviewAnalytics;
+}

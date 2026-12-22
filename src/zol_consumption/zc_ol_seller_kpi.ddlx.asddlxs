@@ -1,0 +1,141 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Seller',
+  typeNamePlural: 'Sellers',
+  title: {
+    type: #STANDARD,
+    value: 'SellerId'
+  },
+  description: {
+    value: 'SellerCity'
+  }
+}
+
+annotate entity ZC_OL_SELLER_KPI with
+{
+
+  @UI.facet: [
+    {
+      id: 'General',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'General',
+      label: 'Seller Information',
+      position: 10
+    },
+    {
+      id: 'Performance',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Performance',
+      label: 'Sales Performance',
+      position: 20
+    },
+    {
+      id: 'Financial',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Financial',
+      label: 'Financial Information',
+      position: 30
+    }
+  ]
+
+  // Seller Information
+
+  @UI.lineItem: [{
+    position: 10,
+    label: 'Seller ID',
+    importance: #HIGH
+  }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{
+    qualifier: 'General',
+    position: 10,
+    label: 'Seller ID'
+  }]
+  SellerId;
+
+  @UI.lineItem: [{ position: 20, label: 'Seller City' }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{
+    qualifier: 'General',
+    position: 20,
+    label: 'Seller City'
+  }]
+  SellerCity;
+
+  @UI.lineItem: [{ position: 30, label: 'Seller State' }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{
+    qualifier: 'General',
+    position: 30,
+    label: 'Seller State'
+  }]
+  SellerState;
+
+  // Sales Performance
+
+  @UI.lineItem: [{ position: 40, label: 'Orders' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Performance',
+    position: 10,
+    label: 'Orders'
+  }]
+  OrderCount;
+
+  @UI.lineItem: [{ position: 50, label: 'Items Sold' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Performance',
+    position: 20,
+    label: 'Items Sold'
+  }]
+  ItemCount;
+
+  @UI.lineItem: [{ position: 60, label: 'Distinct Products' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Performance',
+    position: 30,
+    label: 'Distinct Products'
+  }]
+  ProductCount;
+
+  // Financial Information
+
+  @UI.lineItem: [{
+    position: 70,
+    label: 'Product Revenue',
+    importance: #HIGH
+  }]
+  @UI.fieldGroup: [{
+    qualifier: 'Financial',
+    position: 10,
+    label: 'Product Revenue'
+  }]
+  TotalRevenue;
+
+  @UI.lineItem: [{ position: 80, label: 'Total Freight' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Financial',
+    position: 20,
+    label: 'Total Freight'
+  }]
+  TotalFreight;
+
+  @UI.lineItem: [{
+    position: 90,
+    label: 'Total Amount',
+    importance: #HIGH
+  }]
+  @UI.fieldGroup: [{
+    qualifier: 'Financial',
+    position: 30,
+    label: 'Total Amount'
+  }]
+  TotalAmount;
+
+  @UI.hidden: true
+  Currency;
+
+}

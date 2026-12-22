@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Olist Seller Performance Application",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Seller Performance"
+  },
+  "ui5AppDetails": {
+    "appId": "zolist.seller.monitor"
+  },
+  "navigation": {
+    "targetMappingId": "ZOL_SELLER_UI_UI5R_TM",
+    "semanticObject": "ZOlistSeller",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZOL_SELLER_UI_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Seller Performance"
+      }
+    }
+  ]
+}

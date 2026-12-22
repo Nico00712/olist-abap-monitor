@@ -1,0 +1,145 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: {
+  typeName: 'Review Analysis',
+  typeNamePlural: 'Review Analytics',
+  title: {
+    type: #STANDARD,
+    value: 'KpiId'
+  }
+}
+
+annotate entity ZC_OL_REVIEW_KPI with
+{
+
+  @UI.facet: [
+    {
+      id: 'Rating',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'AverageScore',
+      position: 10
+    },
+    {
+      id: 'Overview',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Overview',
+      label: 'Review Overview',
+      position: 10
+    },
+    {
+      id: 'Distribution',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Distribution',
+      label: 'Review Distribution',
+      position: 20
+    },
+    {
+      id: 'Quality',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Quality',
+      label: 'Data Quality',
+      position: 30
+    }
+  ]
+
+  @UI.lineItem: [{ position: 10, label: 'Analysis Scope' }]
+  KpiId;
+
+  // Review Overview
+
+  @UI.lineItem: [{ position: 20, label: 'Total Reviews' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Overview',
+    position: 10,
+    label: 'Total Reviews'
+  }]
+  ReviewCount;
+
+  @UI.dataPoint: {
+    title: 'Average Review Score',
+    visualization: #RATING,
+    targetValue: 5
+  }
+  @UI.lineItem: [{
+    position: 30,
+    label: 'Average Score',
+    type: #AS_DATAPOINT
+  }]
+  @UI.fieldGroup: [{
+    qualifier: 'Overview',
+    position: 20,
+    label: 'Average Score'
+  }]
+  AverageScore;
+
+  // Review Distribution
+
+  @UI.lineItem: [{ position: 40, label: 'Positive Reviews' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 10,
+    label: 'Positive Reviews'
+  }]
+  PositiveReviewCount;
+
+  @UI.lineItem: [{ position: 50, label: 'Positive Rate (%)' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 20,
+    label: 'Positive Rate (%)'
+  }]
+  PositiveReviewRate;
+
+  @UI.lineItem: [{ position: 60, label: 'Neutral Reviews' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 30,
+    label: 'Neutral Reviews'
+  }]
+  NeutralReviewCount;
+
+  @UI.lineItem: [{ position: 70, label: 'Neutral Rate (%)' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 40,
+    label: 'Neutral Rate (%)'
+  }]
+  NeutralReviewRate;
+
+  @UI.lineItem: [{ position: 80, label: 'Negative Reviews' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 50,
+    label: 'Negative Reviews'
+  }]
+  NegativeReviewCount;
+
+  @UI.lineItem: [{ position: 90, label: 'Negative Rate (%)' }]
+  @UI.fieldGroup: [{
+    qualifier: 'Distribution',
+    position: 60,
+    label: 'Negative Rate (%)'
+  }]
+  NegativeReviewRate;
+
+  // Data Quality
+
+  @UI.fieldGroup: [{
+    qualifier: 'Quality',
+    position: 10,
+    label: 'Valid Reviews'
+  }]
+  ValidReviewCount;
+
+  @UI.fieldGroup: [{
+    qualifier: 'Quality',
+    position: 20,
+    label: 'Invalid Reviews'
+  }]
+  InvalidReviewCount;
+
+}

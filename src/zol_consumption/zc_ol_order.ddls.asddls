@@ -9,6 +9,7 @@ define view entity ZC_OL_ORDER as select from ZI_OL_ORDER as O
     left outer join ZI_OL_PAY_TOTAL as P on O.OrderId = P.OrderId and P.Currency = 'BRL'
     left outer join ZI_OL_REV_TOTAL as R on O.OrderId = R.OrderId
     association [0..*] to ZC_OL_ITEM as _OrderItems on $projection.OrderId = _OrderItems.OrderId
+    association [0..*] to ZC_OL_ORDER_FOLLOWUP as _Followups on $projection.OrderId = _Followups.OrderId
     
 {
     @Search.defaultSearchElement: true
@@ -122,5 +123,6 @@ define view entity ZC_OL_ORDER as select from ZI_OL_ORDER as O
     O._ITEMS,
     O._PAYMENTS,
     O._REVIEWS,
-    _OrderItems
+    _OrderItems,
+    _Followups
 }
