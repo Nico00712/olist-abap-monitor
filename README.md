@@ -34,6 +34,8 @@ flowchart BT
     E --> F
     F --> G[SAP Fiori Elements]
 ```
+[View the detailed data model and entity relationships](docs/data-model.md)
+
 
 ## Dataset
 The data model is based on the 
