@@ -1,117 +1,53 @@
-# olist-abap-monitor
+# Olist Fulfillment Monitor
+An SAP ABAP Cloud application for monitoring e-commerce orders, delivery performance, payment discrepancies and customer satisfaction.
 
-## Project Overview
-An ABAP Cloud portfolio based on the Brazilian Olist e-commerce dataset.
+Inspired by the Brazilian Olist e-commerce dataset, this portforlio project demonstrates the development of an SAP business application from relational data modelling to SAP Fiori Elements. 
 
-The objective is to design an implement a backend application using modern SAP development technologies,
-including ABAP SQL, Core Data Service (CDS), object-oriented ABAP, and the RESTful Application Programming Model (RAP).
+## Applications
+The project consists of four SAP Fiori Elements applications.
 
-## Business Objectives
-
-The application will answer the following questions:
-
-1. Which orders were delivered later than expected?
-2. Which sellers are associated with delayed orders?
-3. How do customer review scores vary with delivery performance?
-4. What are product, freight, and payment totals per order?
+| Application | Functionality |
+| --- | --- |
+| Order Monitoring | Track orders, delivery delays and payment discrepancies |
+| Follow-up Management | Create, prioritise and resolve operational issues |
+| Seller Performance | Analyse seller revenue, freight costs and sales volumes |
+| Review Analytics | Evaluate customer satisfaction and review distributions |
 
 ## Technology Stack
-- SAP ABAP Cloud
-- ABAP SQL, Dictionary
-- ABAP Core Data Services (CDS)
-- RESTful Application Programming Model (RAP)
-- SAP Fiori Elements
-- OData V4
-- ABAP Unit and ATC
-- abapGit and Github
+- **ABAP CLOUD** - Object-oriented ABAP, ABAP SQL and Dictionary
+- **CDS Views** - Data modeling, associations and KPI calculations
+- **RAP** - Managed business objects, draft handling and business actions
+- **SAP Fiori Elements** - List reports, object pages and UI annotations
+- **ODATA V4** - Service exposure
+- **ABAP Unit** - Automated business logic testing
+- **abapGit** - Version control and repository integration
 
-## Dataset
-The project uses the Brazilian Olist e-commerce dataset.
-Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
-
-Original Olist data is not committed to this repository.
-
-## Project Status
-Currently under development.
-
-
-# Olist Database - ERD (Entity Relationship Diagram)
-
-This diagram documents the planned data model for the Olist Fulfillment Monitor.
-
+## Architecture
 ```mermaid
-erDiagram
-    CUSTOMER {
-        string customer_id PK
-        string customer_unique_id
-        string postcode_prefix
-        string state
-    }
-
-    ORDER {
-        string order_id PK
-        string customer_id FK
-        string order_status
-        date estimated_delivery
-        date delivered_date
-    }
-
-    ORDER_ITEM {
-        string order_id PK,FK
-        int item_number PK
-        string product_id FK
-        string seller_id FK
-    }
-
-    PRODUCT {
-        string product_id PK
-        string category_code FK
-    }
-
-    SELLER {
-        string seller_id PK
-        string postcode_prefix
-        string state
-    }
-
-    PAYMENT {
-        string order_id PK,FK
-        int payment_sequence PK
-    }
-
-    REVIEW {
-        string order_id PK,FK
-        string review_id PK
-    }
-
-    CATEGORY {
-        string category_code PK
-    }
-
-    GEO {
-        string postcode_prefix PK
-        string state PK
-    }
-
-    FOLLOW_UP {
-        string followup_uuid PK
-        string order_id FK
-        string status
-    }
-
-    CUSTOMER ||--o{ ORDER : places
-    ORDER ||--o{ ORDER_ITEM : contains
-    PRODUCT ||--o{ ORDER_ITEM : appears_in
-    SELLER ||--o{ ORDER_ITEM : sells
-    ORDER ||--o{ PAYMENT : has
-    ORDER ||--o{ REVIEW : receives
-    CATEGORY o|--o{ PRODUCT : categorizes
-    GEO o|--o{ CUSTOMER : locates
-    GEO o|--o{ SELLER : locates
-    ORDER ||--o{ FOLLOW_UP : has
+flowchart BT
+    A[Database Tables] --> B[CDS Interface Views]
+    B --> C[CDS Aggregation Views]
+    B --> D[CDS Consumption Views]
+    C --> D
+    B --> E[RAP Business Object]
+    D --> F[OData V4 Services]
+    E --> F
+    F --> G[SAP Fiori Elements]
 ```
 
+## Dataset
+The data model is based on the 
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
+Development and testing were performed using synthetic sample data.
+The original dataset is not included in this repository.
 
+## Project Status
+
+All four Fiori applications have been deployed and tested individually in an SAP training environment.
+Launchpad integration has also been configured. Final business role assignment and integrated testing was not possible due to restricted administrative access.
+
+## Author
+**Nico Riedinger**
 
 
