@@ -13,6 +13,12 @@ The project consists of four SAP Fiori Elements applications.
 | Seller Performance | Analyse seller revenue, freight costs and sales volumes |
 | Review Analytics | Evaluate customer satisfaction and review distributions |
 
+## Application Preview
+
+![Order Monitoring](docs/images/order-monitoring.png)
+
+[View all application screenshots](docs/screenshots.md)
+
 ## Technology Stack
 - **ABAP CLOUD** - Object-oriented ABAP, ABAP SQL and Dictionary
 - **CDS Views** - Data modeling, associations and KPI calculations
